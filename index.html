@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tech Careers Explorer</title>
+<meta name="claude:search" content="Animated tech careers explorer. Cards for popular IT jobs such as AI and machine learning engineer, cloud engineer, cybersecurity analyst, DevOps, data analyst, full-stack developer, data engineer and QA tester. Each opens a panel with skills, requirements, a learning roadmap and certifications. Searchable by skill. Dark and light modes with an aurora gradient look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--tx:#0F1730;--mut:#55607F;--panel:#fff;--line:#DCE3F5;--a1:#0E7BD6;--a2:#C026A3;--on:#fff;--glow:.22;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080D1E;--tx:#EAF0FF;--mut:#9AA8CC;--panel:#101831;--line:#222F55;--a1:#4CC9FF;--a2:#FF6BD6;--on:#06101F;--glow:.35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080D1E;--tx:#EAF0FF;--mut:#9AA8CC;--panel:#101831;--line:#222F55;--a1:#4CC9FF;--a2:#FF6BD6;--on:#06101F;--glow:.35;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1rem/1.6 Outfit,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--glow);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--a1);top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:var(--a2);top:40px;right:-90px;animation-delay:-5s}
+@keyframes drift{to{transform:translate(50px,40px) scale(1.15)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative}
+.hero{position:relative;padding:70px 0 40px;overflow:hidden}
+.tag{font:500 .82rem 'DM Mono',monospace;color:var(--a1);letter-spacing:.06em}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.02;letter-spacing:-.04em;margin:12px 0 16px;font-weight:800}
+.rot{display:inline-block;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:swap .5s both}
+@keyframes swap{from{opacity:0;transform:translateY(18px)}}
+.sub{color:var(--mut);max-width:50ch;font-size:1.1rem;margin:0 0 26px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:0 16px;max-width:520px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 18%,transparent)}
+.search input{flex:1;border:0;background:none;color:var(--tx);font:400 1rem Outfit,sans-serif;padding:15px 0;min-width:0}
+.search input:focus{outline:0}
+.hint{color:var(--mut);font-size:.85rem;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:20px 0 50px}
+.card{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;color:inherit;font:inherit;opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s,border-color .25s,box-shadow .25s;overflow:hidden}
+.card.in{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms),calc(var(--i)*70ms),0s,0s}
+.card.in:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 14px 34px -14px var(--c);transition-delay:0s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:color-mix(in srgb,var(--c) 18%,transparent);margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.02em}
+.card p{margin:0 0 14px;color:var(--mut);font-size:.93rem}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini span{font:400 .72rem 'DM Mono',monospace;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.mini span.hit{border-color:var(--c);color:var(--tx);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.go{display:inline-block;margin-top:14px;font-weight:700;color:var(--c);font-size:.9rem}
+.card:hover .go{letter-spacing:.03em}
+.none{display:none;text-align:center;color:var(--mut);padding:50px 0 80px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--mut);font-size:.88rem}
+/* detail */
+.ov{position:fixed;inset:0;background:rgba(4,8,20,.72);display:none;justify-content:center;align-items:flex-end;z-index:20;backdrop-filter:blur(4px)}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:28px clamp(20px,5vw,40px) 40px;position:relative;animation:up .45s cubic-bezier(.2,.8,.2,1);border-top:4px solid var(--c)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.x{position:sticky;top:0;float:right;border:0;background:var(--panel);width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer;color:var(--tx);border:1px solid var(--line)}
+.sheet h2{font-size:2rem;margin:4px 0 6px;letter-spacing:-.03em}
+.sheet h4{margin:26px 0 10px;font:500 .8rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--c)}
+.sheet p{margin:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:6px 14px;font-weight:500;font-size:.92rem;opacity:0;transform:scale(.8);animation:pop .4s forwards;animation-delay:calc(var(--k)*45ms + .25s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.sheet ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sheet li{padding-left:26px;position:relative;color:var(--tx)}
+.sheet li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:800}
+.road{counter-reset:s;border-left:2px solid var(--line);margin-left:14px;display:grid;gap:14px}
+.road div{position:relative;padding-left:26px;opacity:0;animation:pop .5s forwards;animation-delay:calc(var(--k)*140ms + .5s)}
+.road div::before{counter-increment:s;content:counter(s);position:absolute;left:-15px;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font:500 .8rem 'DM Mono',monospace}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}.chips span,.road div{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap"><div class="tag">tech-careers --explore</div>
+<h1>Find your path in <span class="rot" id="rot">AI/ML</span></h1>
+<p class="sub">Popular IT careers with the skills you need, what employers usually ask for, and a simple roadmap to get started.</p>
+<label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search a job or skill: Python, Linux, SQL…" autocomplete="off" aria-label="Search careers or skills"></label>
+<p class="hint">Tip: search a skill to see every career that uses it.</p></div></header>
+<main class="wrap"><div class="grid" id="grid"></div><div class="none" id="none">No career matches that. Try another skill.</div></main>
+<footer><div class="wrap">This is a general guide. Requirements differ by company and country, so always check real job listings.</div></footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="st"><div class="sheet" id="sheet"></div></div>
+<script>
+var R=[
+{n:"AI / ML Engineer",e:"🤖",c:"#8B5CF6",t:"Teach computers to learn from data.",a:"Builds, trains and deploys machine learning models and AI features such as recommendations, image recognition and chatbots.",
+s:["Python","Maths & statistics","NumPy & Pandas","scikit-learn","PyTorch / TensorFlow","SQL","Git","LLM APIs","Model deployment"],
+q:["Degree in CS, IT, maths or statistics is common, but strong projects also count","Comfort with linear algebra and probability","A GitHub or Kaggle portfolio with real datasets"],
+p:["Learn Python and data handling with Pandas","Study statistics and core ML algorithms","Build projects: predictions, classifiers, a small chatbot","Learn deep learning and deploy a model as an API"],
+x:["Cloud ML certifications from AWS, Google or Azure","Kaggle competitions"]},
+{n:"Cloud Engineer",e:"☁️",c:"#0EA5E9",t:"Run apps on AWS, Azure and Google Cloud.",a:"Designs, launches and maintains cloud infrastructure: servers, storage, networks and security, while keeping costs under control.",
+s:["Linux","AWS / Azure / GCP","Networking & DNS","IAM & security","Bash & Python","Terraform","Git","Monitoring","Cost management"],
+q:["IT or CS background helps, certifications can open doors","Solid Linux and networking basics","Hands-on labs: launching servers, buckets and databases"],
+p:["Master Linux and networking fundamentals","Learn core AWS services: EC2, S3, IAM, VPC","Automate with scripts, then Infrastructure as Code","Host a real project in the cloud and document it on GitHub"],
+x:["AWS Cloud Practitioner, then Solutions Architect Associate","Azure AZ-900 or Google Cloud Digital Leader"]},
+{n:"Cybersecurity Analyst",e:"🛡️",c:"#EF4444",t:"Detect threats and protect systems.",a:"Monitors networks and systems for attacks, investigates alerts, finds vulnerabilities and helps respond to incidents.",
+s:["Networking","Linux & Windows","Security fundamentals","SIEM & log analysis","Vulnerability scanning","Incident response","Python & Bash","Cryptography basics","Cloud security"],
+q:["IT or CS background is typical","Curiosity, ethics and attention to detail","Practice in legal labs such as TryHackMe or Hack The Box"],
+p:["Learn networking, Linux and how the web works","Study common attacks and defences","Practise on safe lab platforms and capture-the-flag events","Learn log analysis and write incident reports"],
+x:["CompTIA Security+","CEH, then CISSP later in your career"]},
+{n:"DevOps Engineer",e:"⚙️",c:"#F97316",t:"Ship software faster and more reliably.",a:"Connects development and operations by automating builds, tests and deployments, and keeping systems healthy.",
+s:["Linux","Git & GitHub","CI/CD (GitHub Actions, Jenkins)","Docker","Kubernetes","Terraform","Cloud (AWS)","Scripting","Prometheus & Grafana"],
+q:["Often comes from a developer or sysadmin background","Good with troubleshooting under pressure","Projects showing a working pipeline"],
+p:["Get strong in Linux and Git","Containerise an app with Docker","Build a CI/CD pipeline with GitHub Actions","Deploy to Kubernetes or a cloud service and add monitoring"],
+x:["Certified Kubernetes Administrator (CKA)","AWS DevOps and Terraform certifications"]},
+{n:"Data Analyst",e:"📊",c:"#10B981",t:"Turn numbers into decisions.",a:"Collects and cleans data, finds patterns, and presents insights through dashboards and reports.",
+s:["SQL","Excel","Python or R","Power BI / Tableau","Statistics","Data cleaning","Storytelling","Business understanding"],
+q:["Commerce, statistics, maths or IT degrees all fit well","Clear communication matters as much as tools","A portfolio of dashboards and case studies"],
+p:["Master Excel and SQL","Learn Python with Pandas","Build dashboards in Power BI or Tableau","Publish 3 case studies using public datasets"],
+x:["Microsoft Power BI Data Analyst","Google Data Analytics certificate"]},
+{n:"Full-Stack Developer",e:"💻",c:"#EC4899",t:"Build complete websites and apps.",a:"Creates both what users see in the browser and the server, database and APIs behind it.",
+s:["HTML & CSS","JavaScript","React","Node.js or Python","SQL & NoSQL","REST APIs","Git","Deployment","Testing"],
+q:["Degree helps, but a strong portfolio often matters more","Ability to learn new frameworks quickly","Live projects you can show employers"],
+p:["Learn HTML, CSS and JavaScript","Pick a framework such as React","Build a backend with a database and an API","Deploy a full project and share the code on GitHub"],
+x:["Meta or freeCodeCamp front-end and back-end courses","Cloud basics for deployment"]},
+{n:"Data Engineer",e:"🗄️",c:"#EAB308",t:"Build the pipes that move data.",a:"Designs pipelines and warehouses so analysts and data scientists get clean, reliable data on time.",
+s:["SQL","Python","ETL / ELT","Apache Spark","Airflow","Data warehouses","Cloud storage","Linux","Data modelling"],
+q:["CS or IT degree is common","Strong SQL and programming","Experience with large or messy datasets"],
+p:["Become excellent at SQL","Build a pipeline with Python and a database","Learn Airflow and Spark","Move data into a cloud warehouse end to end"],
+x:["AWS or Azure data certifications","Databricks fundamentals"]},
+{n:"QA Automation Tester",e:"🧪",c:"#14B8A6",t:"Catch bugs before users do.",a:"Plans tests, automates checks for web and API features, and makes sure releases are reliable.",
+s:["Test design","Selenium / Playwright","API testing (Postman)","Python or Java","SQL","Git","CI/CD basics","Bug reporting"],
+q:["A friendly entry point into IT for many graduates","Careful, methodical mindset","Examples of automated test suites on GitHub"],
+p:["Learn manual testing and writing test cases","Pick up Python or Java basics","Automate browser tests with Playwright or Selenium","Run your tests in a CI pipeline"],
+x:["ISTQB Foundation Level"]}
+];
+var grid=document.getElementById("grid"),q=document.getElementById("q"),ov=document.getElementById("ov"),sh=document.getElementById("sheet"),last;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1}):null;
+function render(){var s=q.value.trim().toLowerCase(),n=0;grid.textContent="";
+R.forEach(function(r){var m=r.s.filter(function(k){return s&&k.toLowerCase().indexOf(s)>-1});
+if(s&&!m.length&&(r.n+" "+r.t).toLowerCase().indexOf(s)<0)return;
+var c=el("button","card");c.style.setProperty("--c",r.c);c.style.setProperty("--i",n++);
+c.appendChild(el("div","ic",r.e));c.appendChild(el("h3","",r.n));c.appendChild(el("p","",r.t));
+var mi=el("div","mini");r.s.slice(0,4).concat(m.filter(function(k){return r.s.slice(0,4).indexOf(k)<0})).forEach(function(k){var sp=el("span",m.indexOf(k)>-1?"hit":"",k);mi.appendChild(sp)});c.appendChild(mi);
+c.appendChild(el("span","go","Explore →"));c.onclick=function(){open(r)};grid.appendChild(c);
+if(io)io.observe(c);else c.classList.add("in")});
+document.getElementById("none").style.display=n?"none":"block"}
+function sec(t){return el("h4","",t)}
+function open(r){last=document.activeElement;sh.textContent="";sh.style.setProperty("--c",r.c);
+var x=el("button","x","×");x.setAttribute("aria-label","Close");x.onclick=close;sh.appendChild(x);
+sh.appendChild(el("div","",r.e+"  "));var h=el("h2","",r.n);h.id="st";sh.appendChild(h);sh.appendChild(el("p","",r.a));
+sh.appendChild(sec("Skills you need"));var ch=el("div","chips");r.s.forEach(function(k,i){var s=el("span","",k);s.style.setProperty("--k",i);ch.appendChild(s)});sh.appendChild(ch);
+sh.appendChild(sec("Requirements"));var u=el("ul");r.q.forEach(function(k){u.appendChild(el("li","",k))});sh.appendChild(u);
+sh.appendChild(sec("Starter roadmap"));var rd=el("div","road");r.p.forEach(function(k,i){var d=el("div","",k);d.style.setProperty("--k",i);rd.appendChild(d)});sh.appendChild(rd);
+sh.appendChild(sec("Certifications and practice"));var u2=el("ul");r.x.forEach(function(k){u2.appendChild(el("li","",k))});sh.appendChild(u2);
+ov.classList.add("on");sh.scrollTop=0;x.focus()}
+function close(){ov.classList.remove("on");if(last)last.focus()}
+ov.addEventListener("click",function(e){if(e.target===ov)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+q.addEventListener("input",render);
+var w=["AI/ML","Cloud","Cybersecurity","DevOps","Data","Web"],wi=0,rot=document.getElementById("rot");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(function(){wi=(wi+1)%w.length;rot.style.animation="none";void rot.offsetWidth;rot.textContent=w[wi];rot.style.animation=""},2200);
+render();
+</script>
+</body>
+</html>
